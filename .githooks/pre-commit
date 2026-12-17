@@ -1,0 +1,12 @@
+#!/bin/sh
+
+branch="$(git symbolic-ref --quiet --short HEAD 2>/dev/null)"
+
+case "$branch" in
+    main|develop)
+        printf 'Direct commits to %s are blocked. Create a feature branch and open a pull request.\n' "$branch" >&2
+        exit 1
+        ;;
+esac
+
+exit 0

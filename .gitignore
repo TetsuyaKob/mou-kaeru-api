@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+build/
+
+# Kotlin / Java build output
+out/
+target/
+*.class
+*.jar
+*.war
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml
+
+# Logs and test reports
+*.log
+test-results/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
