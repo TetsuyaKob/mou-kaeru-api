@@ -400,8 +400,10 @@ DB上の削除実行方式、時刻基準、境界時刻、失敗時の再実行
 - [バックエンド基本設計](basic-design.md)
 - [API概要](../api/api-overview.md)
 - [認証・アカウントAPI詳細](../api/authentication/auth-line.md)
+- [DB接続仕様](../database-integration/database-connection.md)
+- [Repository設計](../database-integration/repository-design.md)
+- [トランザクション設計](../database-integration/transaction-design.md)
 - [リポジトリREADME](../../README.md)
-- DB接続・Repository設計書（未作成）
 - 外部サービス連携設計書（未作成）
 - セキュリティ設計書（未作成）
 - 運用設計書（未作成）
