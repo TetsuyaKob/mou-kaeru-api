@@ -238,7 +238,7 @@ DBに送信本文を永続化しない制約があるため、通常のDB Outbox
 8. 24時間を超えた結果不明は自動再送しません。
 9. すべての宛先が終端状態になったら送信全体の状態を集約します。集約規則は未決です。
 
-LINE Messaging APIの具体的なステータスコード分類、Retry-Keyの有効期間との対応、再送スケジューリング方式、Cloud Run終了時の処理継続方法は、外部サービス・運用設計で確定します。
+LINE Messaging APIの具体的なステータスコード分類、Retry-Keyの有効期間との対応、再送スケジューリング方式、Cloud Run終了時の処理継続方法は未確定です。
 
 ### 6.3 手動再送
 
@@ -339,7 +339,7 @@ HTTP形式、LINE SDKの型、Pub/Subメッセージ形式をRepositoryの契約
 - 招待は発行から24時間で失効します。
 - Redis再送データは最大24時間、未ACK状態は最大7日です。
 
-DB上の削除実行方式、時刻基準、境界時刻、失敗時の再実行、監視は運用設計とDB設計で定義します。
+DB上の削除実行方式、時刻基準、境界時刻、失敗時の再実行、監視は未確定です。
 
 ## 9. アプリ内通知
 
@@ -360,7 +360,7 @@ DB上の削除実行方式、時刻基準、境界時刻、失敗時の再実行
 - 招待トークン、削除確認トークン、Refresh Tokenはログへ出力しません。
 - ログには本文、位置座標、自宅位置、LINEユーザーID、認証コード、アクセストークンを含めません。
 - 操作監査で必要な場合も、操作種別・結果・リクエストIDなどに限定します。
-- 個人情報の削除要求、利用者データの保持期間、ログの保持期間はプライバシー・運用設計で確定します。
+- 個人情報の削除要求、利用者データの保持期間、ログの保持期間は未確定です。
 
 ## 11. テスト要件（未決）
 
@@ -374,7 +374,7 @@ DB上の削除実行方式、時刻基準、境界時刻、失敗時の再実行
 
 ログとメトリクスに機密データを含めないことを前提とします。
 
-アラート閾値、SLO、DLQ運用、障害時の利用者案内、手動再送・再処理の権限と手順は運用設計で確定します。
+アラート閾値、SLO、DLQ運用、障害時の利用者案内、手動再送・再処理の権限と手順は未確定です。
 
 ## 13. 未決事項・確定が必要な事項
 
@@ -403,7 +403,14 @@ DB上の削除実行方式、時刻基準、境界時刻、失敗時の再実行
 - [DB接続仕様](../database-integration/database-connection.md)
 - [Repository設計](../database-integration/repository-design.md)
 - [トランザクション設計](../database-integration/transaction-design.md)
+- [Redis連携設計](../external-services/redis.md)
+- [Pub/Sub連携設計](../external-services/pub-sub.md)
+- [LINE Login連携設計](../external-services/line-login.md)
+- [LINE Messaging API連携設計](../external-services/line-messaging-api.md)
+- [Google Routes API連携設計](../external-services/google-routes-api.md)
+- [認証セキュリティ設計](../security/authentication.md)
+- [認可設計](../security/authorization.md)
+- [データ保護設計](../security/data-protection.md)
+- [脆弱性管理](../security/vulnerability-management.md)
+- [アーキテクチャ決定記録](../decisions/architecture-decision-records.md)
 - [リポジトリREADME](../../README.md)
-- 外部サービス連携設計書（未作成）
-- セキュリティ設計書（未作成）
-- 運用設計書（未作成）
