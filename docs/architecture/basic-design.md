@@ -242,8 +242,12 @@ ID TokenをどのAPI形式で受け渡すか、PKCE verifierの受け渡し・�
 ## 12. 関連文書
 
 - [リポジトリREADME](../../README.md)
+- [API概要](../api/api-overview.md)
+- [認証・アカウントAPI詳細](../api/authentication/auth-line.md)
+- [通知先・招待API詳細](../api/recipients/recipients-get.md)
+- [帰宅連絡API詳細](../api/home-notifications/home-notifications-post.md)
+- [アプリ内通知API詳細](../api/in-app-notifications/notifications-get.md)
 - [バックエンド詳細設計（ドラフト）](detailed-design.md)
-- API詳細設計（未作成）
 - DB接続・Repository設計（未作成）
 - 外部サービス連携設計（未作成）
 - セキュリティ・運用設計（未作成）

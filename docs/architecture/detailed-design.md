@@ -16,7 +16,7 @@ DBの正式スキーマ、DDL、マイグレーションはDB専用リポジト�
 - ドメイン層は送信状態遷移、再送条件、招待の有効性などの業務ルールを表現します。
 - インフラストラクチャ層はPostgreSQL、Redis、Pub/Sub、LINE、Google APIとの接続を担当します。
 - 外部サービスの応答形式や障害をアプリケーション層へ直接漏らさず、内部の結果型・エラー分類へ変換します。
-- 機密情報をログに記録せず、ログには相関ID、操作名、結果分類など必要最小限の情報を出力します。
+- 機密情報をログに記録せず、ログにはリクエストID、操作名、結果分類など必要最小限の情報を出力します。
 
 ### 論理的な処理構成
 
@@ -69,6 +69,8 @@ flowchart TB
 
 エラー応答はRFC 9457 Problem Detailsを基本とします。
 
+サーバーで生成したリクエスト識別子は、レスポンス本文の`requestId`とレスポンスヘッダー`X-Request-ID`へ含めます。
+
 ```json
 {
   "type": "about:blank",
@@ -77,11 +79,12 @@ flowchart TB
   "detail": "The requested operation conflicts with the current resource state.",
   "instance": "/home-notifications/example-id",
   "code": "RESOURCE_STATE_CONFLICT",
-  "correlationId": "example-correlation-id"
+  "requestId": "example-request-id"
 }
 ```
 
 このJSONは形式例です。`type`、`code`、フィールド検証エラーの形式、公開可能な`detail`の範囲、HTTPステータスとの対応表はAPI仕様で確定します。
+
 内部例外、SQL、トークン、外部サービスの秘密情報は応答に含めません。
 
 ### 3.3 ページング・絞り込み
@@ -112,7 +115,7 @@ HTTPメソッド、要求・応答スキーマ、ステータスコード、認�
 | `POST /auth/logout-all` | Access Token | 利用者の全端末セッションを失効 |
 | `GET /account` | Access Token | 認証中の利用者情報を返す |
 | `DELETE /account` | Access Token | 削除要求を受け付け、セッションを失効させて非同期削除を開始 |
-| `GET /account/deletion-status` | 短期確認トークン案 | 削除ジョブの状態を返す。トークン仕様は未決 |
+| `GET /account/deletion-status` | 短期確認トークン | 削除ジョブの状態を返す。トークンの詳細仕様は未決 |
 | `GET /devices` | Access Token | 利用者の端末一覧を返す |
 | `PATCH /devices/current` | Access Token | 現在端末の情報を更新する案。端末登録との責務が未決 |
 | `DELETE /devices/{deviceId}` | Access Token | 所有者確認後に端末と関連セッションを失効 |
@@ -356,7 +359,7 @@ DB上の削除実行方式、時刻基準、境界時刻、失敗時の再実行
 - 利用者IDを全データアクセスに適用し、IDを知っているだけで他人のリソースへアクセスできないようにします。
 - 招待トークン、削除確認トークン、Refresh Tokenはログへ出力しません。
 - ログには本文、位置座標、自宅位置、LINEユーザーID、認証コード、アクセストークンを含めません。
-- 操作監査で必要な場合も、操作種別・結果・内部相関IDなどに限定します。
+- 操作監査で必要な場合も、操作種別・結果・リクエストIDなどに限定します。
 - 個人情報の削除要求、利用者データの保持期間、ログの保持期間はプライバシー・運用設計で確定します。
 
 ## 11. テスト要件（未決）
@@ -395,8 +398,9 @@ DB上の削除実行方式、時刻基準、境界時刻、失敗時の再実行
 ## 14. 関連文書
 
 - [バックエンド基本設計](basic-design.md)
+- [API概要](../api/api-overview.md)
+- [認証・アカウントAPI詳細](../api/authentication/auth-line.md)
 - [リポジトリREADME](../../README.md)
-- API仕様書（未作成）
 - DB接続・Repository設計書（未作成）
 - 外部サービス連携設計書（未作成）
 - セキュリティ設計書（未作成）
