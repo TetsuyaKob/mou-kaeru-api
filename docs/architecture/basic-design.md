@@ -164,7 +164,7 @@ ID TokenをどのAPI形式で受け渡すか、PKCE verifierの受け渡し・�
 | アプリ内通知 | PostgreSQL。30日間保持 |
 | WebhookイベントID | PostgreSQL等の永続ストアで30日保持。イベント本文は保存しない |
 | 帰宅連絡本文・位置情報・自宅位置・予定 | PostgreSQLに永続保存しない。再送処理に必要な間だけ暗号化してRedisに一時保存 |
-| 送信状態 | Redis等の短期状態として管理。ACK後に削除し、未確認状態は最大7日でTTL削除 |
+| 送信状態 | Redisの短期状態として管理。ACK後に削除し、未確認状態は最大7日でTTL削除 |
 | Redis上の再送データ | 最大24時間を想定。Redis永続化・バックアップなし |
 
 帰宅連絡関連データはRedisで最大24時間保持し、ACK後に削除します。
@@ -186,10 +186,11 @@ ID TokenをどのAPI形式で受け渡すか、PKCE verifierの受け渡し・�
 ## 8. 可用性・障害時の基本方針
 
 - Redisの永続化・バックアップは行いません。Redis障害や再起動で一時データが失われる可能性があります。
+- Redisのみで送信状態と再送データを管理し、Redis障害・データ消失時の復旧保証は設けません。
 - Redis障害中は新規帰宅連絡の受付を停止する方針です。
 - 送信結果が不明な場合は、重複送信防止のため自動再送を停止します。
 - Redisデータが失われた後のPub/SubメッセージのACK/DLQ、アプリに返す送信状態、利用者への再送案内は未決事項です。
-- 外部サービスの一時障害に対するタイムアウト、サーキットブレーカー、監視・アラート、運用手順は運用設計で定義します。
+- 外部サービスの一時障害に対するタイムアウト、サーキットブレーカー、監視・アラート、運用手順は未確定です。
 
 ## 9. APIの概要
 
@@ -226,7 +227,7 @@ ID TokenをどのAPI形式で受け渡すか、PKCE verifierの受け渡し・�
 
 ## 11. 未決事項
 
-次の項目は本書では確定せず、API詳細設計・DB連携設計・運用設計で決定します。
+次の項目は本書では確定せず、API詳細設計・DB連携設計・運用方針の検討で決定します。
 
 1. 手動再送信APIのパス、要求・応答、認可、期限切れ時の扱い。
 2. 端末登録APIの追加要否と「現在の端末」の特定方法。
@@ -242,6 +243,7 @@ ID TokenをどのAPI形式で受け渡すか、PKCE verifierの受け渡し・�
 ## 12. 関連文書
 
 - [リポジトリREADME](../../README.md)
+- [バックエンド要求仕様](../requirements/backend-requirements.md)
 - [API概要](../api/api-overview.md)
 - [認証・アカウントAPI詳細](../api/authentication/auth-line.md)
 - [通知先・招待API詳細](../api/recipients/recipients-get.md)
@@ -250,6 +252,14 @@ ID TokenをどのAPI形式で受け渡すか、PKCE verifierの受け渡し・�
 - [DB接続仕様](../database-integration/database-connection.md)
 - [Repository設計](../database-integration/repository-design.md)
 - [トランザクション設計](../database-integration/transaction-design.md)
+- [Redis連携設計](../external-services/redis.md)
+- [Pub/Sub連携設計](../external-services/pub-sub.md)
+- [LINE Login連携設計](../external-services/line-login.md)
+- [LINE Messaging API連携設計](../external-services/line-messaging-api.md)
+- [Google Routes API連携設計](../external-services/google-routes-api.md)
+- [認証セキュリティ設計](../security/authentication.md)
+- [認可設計](../security/authorization.md)
+- [データ保護設計](../security/data-protection.md)
+- [脆弱性管理](../security/vulnerability-management.md)
+- [アーキテクチャ決定記録](../decisions/architecture-decision-records.md)
 - [バックエンド詳細設計（ドラフト）](detailed-design.md)
-- 外部サービス連携設計（未作成）
-- セキュリティ・運用設計（未作成）

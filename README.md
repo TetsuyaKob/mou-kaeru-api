@@ -71,6 +71,8 @@ Redisの永続化・バックアップは行わない方針のため、障害時
 
 バックエンドの基本設計は[基本設計書](docs/architecture/basic-design.md)で管理します。
 
+設計書の一覧は[docs/README.md](docs/README.md)を参照してください。
+
 ## 開発・変更管理
 
 Git Flowをベースに運用します。
