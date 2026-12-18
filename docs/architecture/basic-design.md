@@ -247,7 +247,9 @@ ID TokenをどのAPI形式で受け渡すか、PKCE verifierの受け渡し・�
 - [通知先・招待API詳細](../api/recipients/recipients-get.md)
 - [帰宅連絡API詳細](../api/home-notifications/home-notifications-post.md)
 - [アプリ内通知API詳細](../api/in-app-notifications/notifications-get.md)
+- [DB接続仕様](../database-integration/database-connection.md)
+- [Repository設計](../database-integration/repository-design.md)
+- [トランザクション設計](../database-integration/transaction-design.md)
 - [バックエンド詳細設計（ドラフト）](detailed-design.md)
-- DB接続・Repository設計（未作成）
 - 外部サービス連携設計（未作成）
 - セキュリティ・運用設計（未作成）
