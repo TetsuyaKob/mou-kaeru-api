@@ -9,4 +9,40 @@ case "$branch" in
         ;;
 esac
 
-exit 0
+if command -v snyk >/dev/null 2>&1; then
+    snyk test --all-projects --severity-threshold=high
+    status=$?
+elif [ -n "${APPDATA:-}" ] && command -v cygpath >/dev/null 2>&1; then
+    npm_bin="$(cygpath -u "$APPDATA")/npm"
+    node_bin="/c/Program Files/nodejs"
+    if [ -x "$npm_bin/snyk" ] && [ -x "$node_bin/node.exe" ]; then
+        PATH="$node_bin:$npm_bin:$PATH" "$npm_bin/snyk" test --all-projects --severity-threshold=high
+        status=$?
+    else
+        printf 'Snyk or Node.js was not found. Install Node.js and run "npm install --global snyk".\n' >&2
+        exit 1
+    fi
+else
+    printf 'Snyk CLI was not found. Run "npm install --global snyk" and "snyk auth".\n' >&2
+    exit 1
+fi
+
+case "$status" in
+    0)
+        exit 0
+        ;;
+    1)
+        printf 'Commit blocked: High or Critical dependency vulnerabilities were found.\n' >&2
+        ;;
+    2)
+        printf 'Commit blocked: Snyk scan failed. Check authentication and network access.\n' >&2
+        ;;
+    3)
+        printf 'Commit blocked: Snyk did not find a supported project to scan.\n' >&2
+        ;;
+    *)
+        printf 'Commit blocked: Snyk exited with status %s.\n' "$status" >&2
+        ;;
+esac
+
+exit 1

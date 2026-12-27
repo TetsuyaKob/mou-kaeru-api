@@ -92,3 +92,25 @@ Git Flowをベースに運用します。
 
 本リポジトリは初期整備中です。
 ビルドおよびテスト手順はGradleプロジェクトの追加後に整備します。
+
+## 脆弱性診断
+
+Kotlin/JVM依存関係の診断にはSnyk CLIを使用します。
+
+```powershell
+npm install --global snyk
+snyk auth
+.\gradlew.bat test
+snyk test --all-projects --severity-threshold=high
+```
+
+GitHub Actionsでは`SNYK_TOKEN`をリポジトリまたはOrganizationのActionsシークレットとして登録すると、
+Pull Requestと`main`・`develop`へのpush時にHigh/Critical以上の脆弱性を検査します。
+
+ローカルではコミット時にもSnyk診断を実行します。
+High/Criticalが検出されるか、Snyk CLIが未認証の場合はコミットを中止します。
+クローン後に一度、次のコマンドでフックを有効にしてください。
+
+```powershell
+git config core.hooksPath .githooks
+```
