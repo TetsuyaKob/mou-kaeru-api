@@ -129,7 +129,7 @@
 | 永続DBにNeon PostgreSQL、一時データにRedis、非同期処理にGoogle Cloud Pub/Subを使用する方針とすること。 | 技術選定 |
 | 認証にLINE Login/JWT、通知にLINE Messaging API、経路推定にGoogle Routes API、鍵にGoogle Cloud KMS、シークレットにGoogle Cloud Secret Managerを使用する方針とすること。 | 技術選定 |
 | 開発中はレート制限を設けず、本番公開前に導入すること。 | 設計記載。制御単位・上限は未決 |
-| Critical / Highの脆弱性は原則リリース前に修正すること。脆弱性検査ではSnyk Freeを主なツールとする方針とすること。 | 設計記載。CI導入・例外承認は未決 |
+| Critical / Highの脆弱性は原則リリース前に修正すること。脆弱性検査ではSnyk Freeを主なツールとする方針とすること。 | GitHub Actionsによる検査導入済み。必須チェック化・例外承認は未決 |
 
 ## 7. 品質・可用性に関する制約
 
