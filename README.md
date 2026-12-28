@@ -90,8 +90,22 @@ Git Flowをベースに運用します。
 
 `main` と `develop` への変更はPull Request経由とし、変更時は[Pull Requestテンプレート](.github/PULL_REQUEST_TEMPLATE.md)を使用します。
 
-本リポジトリは初期整備中です。
-ビルドおよびテスト手順はGradleプロジェクトの追加後に整備します。
+ビルドとテストにはGradle Wrapperを使用します。
+
+```powershell
+.\gradlew.bat test
+```
+
+### ローカルDBとテスト
+
+アプリケーションは既定で`local`プロファイルを使用し、Embedded PostgreSQLを起動します。FlywayがDBリポジトリのマイグレーションJARを適用します。Neonへ接続する場合は`SPRING_PROFILES_ACTIVE=neon`と`DB_URL`、`DB_USERNAME`、`DB_PASSWORD`を設定してください。
+
+DBマイグレーションJARの取得にはGitHub Packagesの認証が必要です。ローカルではPersonal Access Token (classic) に`read:packages`を付与し、ユーザーのGradle設定（`%USERPROFILE%\.gradle\gradle.properties`）へ次を記載してください。トークンをリポジトリへ保存しないでください。
+
+```properties
+gpr.user=<GitHubユーザー名>
+gpr.key=<read:packages権限のPAT>
+```
 
 ## 脆弱性診断
 
